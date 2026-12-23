@@ -1,18 +1,27 @@
 <div align="center">
 
-<img src="site/static/logo.png" alt="Nyquest" width="160" style="border-radius:24px;margin-bottom:1rem;" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/nyquest-wordmark-dark.svg">
+  <img src="assets/brand/nyquest-wordmark-light.svg" alt="Nyquest" width="232" height="56">
+</picture>
 
-# nyquest<span>.ai</span>
+<br />
+<br />
 
-### Semantic Compression Proxy for LLMs
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/eyebrow-dark.svg">
+  <img src="assets/brand/eyebrow-light.svg" alt="Self-hosted compression engine">
+</picture>
 
-[![Version](https://img.shields.io/badge/version-3.2.8-4fd1c5?style=flat-square&logoColor=0a0b0e)](CHANGELOG.md)
-[![Rust](https://img.shields.io/badge/Rust-Full%20Stack-4fd1c5?style=flat-square&logo=rust&logoColor=0a0b0e)](https://rust-lang.org)
-[![Axum](https://img.shields.io/badge/Axum-0.8-4fd1c5?style=flat-square&logoColor=0a0b0e)](https://github.com/tokio-rs/axum)
-[![Rules](https://img.shields.io/badge/Rules-532-4fd1c5?style=flat-square&logoColor=0a0b0e)](src/compression/rules.rs)
-[![Tests](https://img.shields.io/badge/Tests-47%20passing-4fd1c5?style=flat-square&logoColor=0a0b0e)](tests/)
-[![License](https://img.shields.io/badge/License-MIT%2FApache--2.0-c084fc?style=flat-square)](LICENSE)
-[![Site](https://img.shields.io/badge/nyquest.ai-live-4fd1c5?style=flat-square)](https://nyquest.ai)
+# Semantic compression proxy for LLMs
+
+[![Version](https://img.shields.io/badge/version-3.2.8-2349ce?style=flat-square&labelColor=091935)](CHANGELOG.md)
+[![Rust](https://img.shields.io/badge/Rust-Full%20Stack-2349ce?style=flat-square&logo=rust&logoColor=white&labelColor=091935)](https://rust-lang.org)
+[![Axum](https://img.shields.io/badge/Axum-0.8-2349ce?style=flat-square&labelColor=091935)](https://github.com/tokio-rs/axum)
+[![Rules](https://img.shields.io/badge/Rules-532-2349ce?style=flat-square&labelColor=091935)](src/compression/rules.rs)
+[![Tests](https://img.shields.io/badge/Tests-47%20passing-2349ce?style=flat-square&labelColor=091935)](tests/)
+[![License](https://img.shields.io/badge/License-MIT%2FApache--2.0-2349ce?style=flat-square&labelColor=091935)](LICENSE)
+[![Site](https://img.shields.io/badge/nyquest.ai-live-2349ce?style=flat-square&labelColor=091935)](https://nyquest.ai)
 
 **Reduce LLM token usage by 15–75% without losing meaning.**
 
@@ -21,7 +30,7 @@ A drop-in HTTP proxy for LLM API traffic. Clients point at `localhost:5400` inst
 > *Oversampling wastes tokens. Undersampling distorts intent.*
 > *Nyquest sits exactly on the boundary.*
 
-[**→ nyquest.ai**](https://nyquest.ai) &nbsp;·&nbsp; [**How It Works**](https://nyquest.ai/how-it-works) &nbsp;·&nbsp; [**Docs**](https://nyquest.ai/docs-page)
+[**→ nyquest.ai**](https://nyquest.ai) &nbsp;·&nbsp; [**How it works**](https://nyquest.ai/how-it-works) &nbsp;·&nbsp; [**Docs**](https://nyquest.ai/docs-page)
 
 <br />
 
@@ -31,7 +40,7 @@ A drop-in HTTP proxy for LLM API traffic. Clients point at `localhost:5400` inst
 
 ---
 
-| 📊 22.6% Aggregate / 75% Semantic | ⚡ <2ms Cold Latency | ♻️ ~3,730× Cache Hit Speedup | 🌐 6 Providers | 🪨 532 Rules / 19 Categories | 🦀 Full Rust |
+| **22.6%** aggregate / **75%** semantic | **<2ms** cold latency | **~3,730×** cache-hit speedup | **6** providers | **532** rules / 19 categories | **Full** Rust |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 
 ---
@@ -71,7 +80,7 @@ A drop-in HTTP proxy for LLM API traffic. Clients point at `localhost:5400` inst
 - **Systemd unit** for direct binary deployment (`install.sh` configures both)
 - **GHCR-published images** auto-built on every release tag
 
-## Hardware Tiers
+## Hardware tiers
 
 | Tier | Requirements | Capabilities | Savings |
 |---|---|---|---|
@@ -79,7 +88,7 @@ A drop-in HTTP proxy for LLM API traffic. Clients point at `localhost:5400` inst
 | **Tier 2** | 4+ cores, 6+ GB RAM, 2+ GB VRAM | Rules + GPU semantic (Qwen 2.5) | 15–75% |
 | **Tier 3** | 4+ cores, 8+ GB RAM | Rules + CPU semantic (1–4s latency) | 15–75% |
 
-## Production Benchmark Results
+## Production benchmark results
 
 Measured live on an Ubuntu 24.04 host, 2026-05-10. The
 production deployment is the `nyquest:3.2.0` Docker container running
@@ -160,7 +169,7 @@ cargo test --test v320_compression_report -- --nocapture --test-threads=1
 | Markdown headings not stripped by source-code rules | ✅ |
 | Role-only prompts never emptied | ✅ |
 
-## Cost Impact at Scale
+## Cost impact at scale
 
 Projected from the measured aggregate savings on the 8-scenario suite
 (L0.7: 17.7% / L1.0: 22.6%) at 100M input tokens per month.
@@ -173,7 +182,7 @@ Projected from the measured aggregate savings on the 8-scenario suite
 | GPT-4o | $2.50 | $250 | **$44.25** | **$56.50** |
 | Grok 3 | $3.00 | $300 | **$53.10** | **$67.80** |
 
-## How It Works
+## How it works
 
 ```
 Your Agent ──▶ Nyquest (localhost:5400) ──▶ LLM API ──▶ Response ──▶ Your Agent
@@ -193,7 +202,7 @@ For the full engine architecture (data model, hot path walkthrough, per-rule
 telemetry, cache internals, profile system, extension points), see
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Compression Levels
+## Compression levels
 
 | Level | Strategy | Typical Savings |
 |-------|----------|----------------|
@@ -203,11 +212,11 @@ telemetry, cache internals, profile system, extension points), see
 | 0.7 | Default — balanced | 18–30% |
 | 1.0 | Aggressive + format + minify (all 532 rules across 19 categories) | 25–37% |
 
-### What Gets Compressed
+### What gets compressed
 
 System prompts, user messages, tool results, embedded code blocks, JSON payloads, markdown content. **Assistant responses** in conversation history are also compressed using lighter, progressive rules — older turns get deeper compression while recent turns stay intact.
 
-### Response Compression (Multi-Turn)
+### Response compression (multi-turn)
 
 In multi-turn conversations, older assistant responses accumulate noise: "I'd be happy to help!", verbose explanations, over-formatted markdown. Nyquest compresses these with a separate, conservative pipeline that preserves semantic content while stripping fluff:
 
@@ -225,17 +234,17 @@ compress_responses: true
 response_compression_age: 4  # Only compress assistant turns older than 4 from the end
 ```
 
-### What Is NEVER Modified
+### What is never modified
 
 Tool/function schemas (names, parameters, types), image blocks, audio blocks, API response bodies, `model`/`max_tokens`/`temperature` parameters, cache control markers.
 
-## Six-Stage Pipeline
+## Six-stage pipeline
 
 ### Stage 1: Normalizer
 
 Deduplicates repeated instructions, resolves conflicting constraints, injects speculation boundaries, strips role re-declarations. Runs at all non-zero compression levels.
 
-### Stage 2: OpenClaw Agent Mode
+### Stage 2: OpenClaw agent mode
 
 7-strategy optimization pipeline for autonomous agentic systems:
 
@@ -251,11 +260,11 @@ Deduplicates repeated instructions, resolves conflicting constraints, injects sp
 
 Enable with header: `x-nyquest-openclaw: true`
 
-### Stage 3: Cache Reorder
+### Stage 3: Cache reorder
 
 Sorts tool definitions and system blocks into a deterministic order that maximizes provider-side prefix cache hit rates. This is transparent to the model but can significantly reduce costs on providers that support prompt caching.
 
-### Stage 4: Compression Engine
+### Stage 4: Compression engine
 
 **532 regex rules** across 19 categories in three tiers:
 
@@ -285,7 +294,7 @@ Latency: 200–350 ms on GPU, 1–4 s on CPU.
 | Rules only (L1.0) | 26.6–34.8% | 14–22% | <2ms |
 | Rules + Semantic | **55.9%** | **75%** | 200–350ms (GPU) |
 
-### Stage 6: Auto-scale + Forward
+### Stage 6: Auto-scale + forward
 
 Dynamic compression level selection based on context window utilization,
 plus provider routing (Anthropic, OpenAI, Gemini, xAI, OpenRouter, local).
@@ -350,7 +359,7 @@ Environment variable overrides for the LRU cache:
 | `NYQUEST_CACHE_CAPACITY` | `2048` | Max entries |
 | `NYQUEST_CACHE_MAX_ENTRY_SIZE` | `65536` | Max bytes per cached entry |
 
-## Per-Request Headers
+## Per-request headers
 
 | Header | Effect |
 |---|---|
@@ -374,7 +383,10 @@ MIT OR Apache-2.0.
 
 <div align="center">
 
-<img src="site/static/logo.png" alt="Nyquest" width="48" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/nyquest-mark-dark.svg">
+  <img src="assets/brand/nyquest-mark-light.svg" alt="Nyquest" width="40" height="40">
+</picture>
 
 **[nyquest.ai](https://nyquest.ai)** &nbsp;·&nbsp; Built by [Nyquest AI](https://github.com/Nyquest-ai) &nbsp;·&nbsp; [Docs](https://nyquest.ai/docs-page)
 
