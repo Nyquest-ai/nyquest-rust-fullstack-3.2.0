@@ -79,7 +79,7 @@
     hudEl.id = 'nyquest-hud';
     hudEl.innerHTML = `
       <div id="nyquest-hud-inner">
-        <div id="nyquest-hud-logo">⚡ NQ</div>
+        <div id="nyquest-hud-logo"><svg viewBox="0 0 55 56" width="12" height="12" aria-hidden="true"><path fill="#52e4ff" d="M0 36H6L13 11C14 7 16 5 20 5C23 5 25 7 26.5 11L35 35L42 10Q43 6 47 6H55L44 45Q42.5 51 37 51Q32.5 51 30.5 45L21.6 21L16.4 39Q15 46 8 46H0Z"/></svg></div>
         <div id="nyquest-hud-status">--</div>
       </div>
     `;
@@ -98,7 +98,7 @@
         padding: 6px 12px; color: #4fd1c5; font-size: 12px; font-weight: 600;
         box-shadow: 0 2px 12px rgba(0,0,0,0.4);
       }
-      #nyquest-hud-logo { font-size: 11px; opacity: 0.7; }
+      #nyquest-hud-logo { display: flex; }
       #nyquest-hud-status { font-variant-numeric: tabular-nums; }
       #nyquest-toast {
         position: fixed; bottom: 52px; right: 16px; z-index: 999998;

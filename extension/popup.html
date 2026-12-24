@@ -41,10 +41,11 @@
   }
   .header-left { display: flex; align-items: center; gap: 8px; }
   .logo {
-    font-family: var(--mono);
+    display: inline-flex; align-items: center; gap: 7px;
     font-size: 15px; font-weight: 700;
-    color: var(--teal); letter-spacing: -0.5px;
+    color: var(--text); letter-spacing: -0.3px;
   }
+  .logo svg { width: 16px; height: 16px; flex: none; }
   .version {
     font-family: var(--mono); font-size: 10px;
     color: var(--text-dim); background: var(--surface);
@@ -193,7 +194,7 @@
 <body>
   <div class="header">
     <div class="header-left">
-      <span class="logo">nyquest</span>
+      <span class="logo"><svg viewBox="0 0 55 56" aria-hidden="true"><path fill="#52e4ff" d="M0 36H6L13 11C14 7 16 5 20 5C23 5 25 7 26.5 11L35 35L42 10Q43 6 47 6H55L44 45Q42.5 51 37 51Q32.5 51 30.5 45L21.6 21L16.4 39Q15 46 8 46H0Z"/></svg>Nyquest</span>
       <span class="version">v1.0.0</span>
     </div>
     <label class="toggle-wrap">
