@@ -203,6 +203,7 @@ pub fn render_dashboard_html_with_analytics(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nyquest Engine Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='11' fill='%2306172f'/%3E%3Cpath transform='translate(4.2 4.2) scale(.85)' fill='%2352e4ff' d='M0 36H6L13 11C14 7 16 5 20 5C23 5 25 7 26.5 11L35 35L42 10Q43 6 47 6H55L44 45Q42.5 51 37 51Q32.5 51 30.5 45L21.6 21L16.4 39Q15 46 8 46H0Z'/%3E%3C/svg%3E">
 <meta http-equiv="refresh" content="12">
 <style>
 :root {{
@@ -244,17 +245,13 @@ body {{ font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', san
 }}
 .logo-icon {{
     width: 28px; height: 28px;
-    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    background: #06172f;
+    border: 1px solid #264565;
     border-radius: 6px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 0.9rem;
-    box-shadow: 0 0 12px rgba(59,130,246,0.3);
 }}
-.logo-text {{
-    background: linear-gradient(135deg, #60a5fa, #a78bfa);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}}
+.logo-icon svg {{ width: 18px; height: 18px }}
+.logo-text {{ color: #f3faff }}
 .header-badges {{ display: flex; gap: 0.5rem; align-items: center }}
 .badge {{
     display: inline-flex;
@@ -400,7 +397,7 @@ tr:hover {{ background: rgba(59,130,246,0.04) }}
 <div class="header">
     <div class="header-left">
         <div class="logo">
-            <div class="logo-icon">⚡</div>
+            <div class="logo-icon"><svg viewBox="0 0 55 56" aria-hidden="true"><path fill="#52e4ff" d="M0 36H6L13 11C14 7 16 5 20 5C23 5 25 7 26.5 11L35 35L42 10Q43 6 47 6H55L44 45Q42.5 51 37 51Q32.5 51 30.5 45L21.6 21L16.4 39Q15 46 8 46H0Z"/></svg></div>
             <span class="logo-text">Nyquest</span>
         </div>
         <div class="header-badges">
